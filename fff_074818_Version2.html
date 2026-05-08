@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F2M</title>
+    <link rel="stylesheet" href="styleff1.css
+    ">
+    
+</head>
+
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                
+               <a href="#" class="logo" onclick="showSection('home')"><img src="logo.jpg" alt="" class="logo"></a>
+                <ul class="nav-links">
+                    <li><a href="login.html">Vendor</a></li>
+                    <li>
+                        <div class="cart-icon" onclick="showSection('cart')">
+                            🛒Cart
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <h1 class="section-title">Market place</h1>
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart" class="section">
+            <h1 class="section-title">Shopping Cart</h1>
+            <div id="cartItems">
+                <!-- Cart items will be displayed here -->
+            </div>
+            
+            <!-- Delivery Location Calculator -->
+            <div class="delivery-section">
+                <h3>Calculate Delivery Fee</h3>
+                <input type="text" class="location-input" id="deliveryLocation" 
+                       placeholder="Enter your city/town (e.g., Douala, Yaoundé, Bamenda)">
+                <button class="calculate-btn" onclick="calculateDeliveryFee()">Calculate Delivery</button>
+                <div id="deliveryResult" style="margin-top: 1rem;"></div>
+            </div>
+
+            <div class="cart-summary" id="cartSummary">
+                <!-- Cart summary will be displayed here -->
+            </div>
+            
+        </section>
+
+        <!-- Checkout Section -->
+        <section id="checkout" class="section">
+            <h1 class="section-title">Checkout</h1>
+            
+            <!-- Customer Information Form -->
+            <div class="checkout-form">
+                <h3 style="margin-bottom: 1.5rem;">Delivery Information</h3>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label class="form-label" for="customerName">Full Name *</label>
+                        <input type="text" class="form-input" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="customerPhone">Phone Number *</label>
+                        <input type="tel" class="form-input" id="customerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="customerEmail">Email Address</label>
+                        <input type="email" class="form-input" id="customerEmail">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="customerAddress">Delivery Address *</label>
+                        <textarea class="form-input form-textarea" id="customerAddress" required 
+                                placeholder="Enter your complete delivery address including landmarks"></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-methods">
+                <h3 style="margin-bottom: 1.5rem;">Payment Method</h3>
+                <div class="payment-option" onclick="selectPayment('mtn')">
+                    <input type="radio" name="payment" value="mtn" class="payment-radio">
+                    <div class="payment-info">
+                        <div class="payment-name">MTN Mobile Money</div>
+                        <div class="payment-desc">Pay with MTN Mobile Money - Fast and secure</div>
+                    </div>
+                    <div class="payment-logo mtn-logo">MTN</div>
+                </div>
+                <div class="payment-option" onclick="selectPayment('orange')">
+                    <input type="radio" name="payment" value="orange" class="payment-radio">
+                    <div class="payment-info">
+                        <div class="payment-name">Orange Money</div>
+                        <div class="payment-desc">Pay with Orange Money - Quick and reliable</div>
+                    </div>
+                    <div class="payment-logo orange-logo">OM</div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="cart-summary" id="checkoutSummary">
+                <!-- Checkout summary will be displayed here -->
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-success" onclick="processOrder()" style="min-width: 200px;">
+                    Place Order
+                </button>
+                <button class="btn btn-outline" onclick="showSection('cart')" style="margin-left: 1rem;">
+                    Back to Cart
+                </button>
+            </div>
+        </section>
+
+        <!-- Success Section -->
+        <section id="success" class="section">
+            <div class="success-message">
+                <h2>Order Placed Successfully</h2>
+                <p>Thank you for your order. You will receive a confirmation call shortly.</p>
+                <p><strong>Order ID:</strong> <span id="orderId"></span></p>
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="startNewOrder()">Continue Shopping</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p>Contact Us: <a href="farmtomarket.com">info@farmtomarket.com</a>  | +237-676-083-627</p>
+            <p>Douala, Cameroon</p>
+            <ul class="social-media">
+                <li><a href="#" target="_blank">Tiktok</a></li>
+                <li><a href="#" target="_blank">facebook</a></li>
+                <li><a href="#" target="_blank">linkedin</a></li>
+                <br>
+                
+            </ul>
+             <p class="copyright">&copy; 2025 Farm to market</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- ...existing code... -->
+<script>
+    // Load products from localStorage
+    function loadMarketProducts() {
+        const products = JSON.parse(localStorage.getItem('farmProducts')) || [];
+        const grid = document.getElementById('productGrid');
+        grid.innerHTML = '';
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" style="width:100%;height:180px;object-fit:cover;">
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <p>Price: ${product.price} FCFA</p>
+                    <p>Location: ${product.location}</p>
+                    <button class="add-cart-btn" data-id="${product.id}">Add to Cart</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // Cart logic
+    let cart = JSON.parse(localStorage.getItem('marketCart')) || [];
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('add-cart-btn')) {
+            const id = parseInt(e.target.dataset.id);
+            const products = JSON.parse(localStorage.getItem('farmProducts')) || [];
+            const product = products.find(p => p.id === id);
+            if (product) {
+                cart.push(product);
+                localStorage.setItem('marketCart', JSON.stringify(cart));
+                updateCartCount();
+                alert('Added to cart!');
+            }
+        }
+    });
+
+    function updateCartCount() {
+        document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadMarketProducts();
+        updateCartCount();
+    });
+</script>
+<!-- ...existing code... -->
+</body>
+</html>
+            
+          
+                        
