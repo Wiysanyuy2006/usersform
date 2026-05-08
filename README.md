@@ -1,4 +1,4 @@
-# Local Farmers Marketplace
+# Market 2.0
 
 The website helps local farmers sell their products to clients directly without a third party. It provides a simple, user-friendly platform for farmers to showcase and manage their offerings, while allowing customers to browse and purchase fresh produce directly from the source.
 
@@ -11,7 +11,7 @@ The website helps local farmers sell their products to clients directly without 
 
 ## Installation
 
-1. Copy the project files into your web server directory (for example, `htdocs/usersform`).
+1. Copy the project files into your web server directory (for example, `htdocs/market 2.0`).
 2. Configure `db.php` with your MySQL database credentials.
 3. Import `farm_2_market.sql` into your MySQL database.
 4. Open the project in your browser at the local server URL.
